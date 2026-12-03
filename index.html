@@ -944,10 +944,8 @@ input:focus,textarea:focus,select:focus{outline:0;border-color:var(--acc);box-sh
     <h1>Book your<br><span class="serif">private call.</span></h1>
     <p class="lead">Pick a time that works for you. 30 minutes, private and confidential. We'll look at where you are, where you want to be, and whether my coaching is the right fit.</p>
 
-    <div class="cal" id="cal">
-      <div class="calendly-inline-widget" data-url="https://calendly.com/victoria-datecoach/30min" style="min-width:320px;height:700px;"></div>
-      <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
-    </div>
+    <div id="calendlyBox" style="min-width:320px;height:720px;border-radius:14px;overflow:hidden;background:#fff"></div>
+    <div class="small" id="bookErr" hidden style="margin-top:12px">Something went wrong saving your booking. Your call is still booked: check your email for the confirmation.</div>
     <div class="finep"><span>30 minutes</span><span>Video call</span><span>Confidential</span></div>
   </div></section>
 </main>
@@ -960,11 +958,6 @@ input:focus,textarea:focus,select:focus{outline:0;border-color:var(--acc);box-sh
     <h1>See you<br><span class="serif">on the call.</span></h1>
     <div class="when" id="whenText">Your call time</div>
     <p class="small">30 minutes · Video call · Confidential. The link is in your confirmation email.</p>
-    <div class="btnrow">
-      <a class="btn ghost" id="gcal" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Private%20call%20%E2%80%94%20Victoria%20Savitskiy">+ Google Calendar</a>
-      <button class="btn ghost" type="button" onclick="this.textContent='Apple / Outlook (.ics) — wire up in booking tool'">+ Apple / Outlook</button>
-    </div>
-
     <div class="conf-video">
       <div class="eyebrow">A message from Victoria</div>
       <p class="lead" style="margin:14px 0 22px">Watch this before your call. Under a minute.</p>
@@ -1131,13 +1124,30 @@ Phone: {phone} · Email: {email}</div></div>
   });
   showQ(0,1);
 
-  /* Calendly: show the picked time on the confirmation page, open it once booked */
-  window.addEventListener("message",function(e){
-    if(!e.data||!e.data.event)return;
-    if(e.data.event==="calendly.date_and_time_selected"&&e.data.payload&&e.data.payload.event&&e.data.payload.event.start_time){
-      try{var dt=new Date(e.data.payload.event.start_time);document.getElementById("whenText").textContent=dt.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"})+" · "+dt.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})}catch(err){}
+  /* ===== Calendly booking → /api/book → MailerLite "Booked a call" ===== */
+  var CALENDLY_URL="https://calendly.com/victoria-datecoach/30min"; /* ← Victoria's Calendly event link */
+  var calInit=false;
+  function initCalendly(){
+    if(calInit)return; calInit=true;
+    var app={};try{app=JSON.parse(sessionStorage.getItem("vs_app")||"{}")}catch(e){}
+    function go(){
+      Calendly.initInlineWidget({url:CALENDLY_URL+"?hide_gdpr_banner=1&hide_event_type_details=1",
+        parentElement:document.getElementById("calendlyBox"),
+        prefill:{email:app.email||""}});
     }
-    if(e.data.event==="calendly.event_scheduled"){location.hash="confirmed"}
+    if(window.Calendly)return go();
+    var s=document.createElement("script");s.src="https://assets.calendly.com/assets/external/widget.js";s.async=true;s.onload=go;document.head.appendChild(s);
+  }
+  function onBookHash(){if(location.hash==="#book")initCalendly()}
+  window.addEventListener("hashchange",onBookHash);onBookHash();
+  window.addEventListener("message",function(e){
+    if(e.origin!=="https://calendly.com"||!e.data||e.data.event!=="calendly.event_scheduled")return;
+    var p=e.data.payload||{},app={};try{app=JSON.parse(sessionStorage.getItem("vs_app")||"{}")}catch(err){}
+    fetch("/api/book",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({event_uri:p.event&&p.event.uri,invitee_uri:p.invitee&&p.invitee.uri,app:app})})
+    .then(function(r){return r.json()})
+    .then(function(r){if(r&&r.when)document.getElementById("whenText").textContent=r.when;location.hash="confirmed"})
+    .catch(function(){document.getElementById("whenText").textContent="Check your email for the details";location.hash="confirmed"});
   });
 
 
