@@ -10,7 +10,7 @@ var LM_CONFIG = {
   endpoint: "",            // e.g. "https://hook.us1.make.com/xxxx"
   ga4Id: "",               // e.g. "G-XXXXXXX"
   metaPixelId: "",         // e.g. "1234567890"
-  privacyUrl: "https://victoriadatecoach.com/privacy",
+  privacyUrl: "https://victoriadatecoach.com/privacypolicy",
   applyUrl: "https://victoriadatecoach.com/?utm_source=guide&utm_medium=thanks&utm_campaign={magnet}#apply"
 };
 /* ================================================= */
