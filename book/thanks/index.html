@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>You’re in — Don’t Text That</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0A0A0B">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/book-assets/book.css">
+<style>
+.ty{min-height:100vh;padding:96px 0 60px;background:radial-gradient(80% 50% at 100% 0%,rgba(201,163,106,.12),rgba(201,163,106,0) 70%)}
+.ty-grid{display:grid;gap:36px}
+.ty .h1{font-size:clamp(54px,15vw,110px)}
+.ty .h1 .it{display:inline;font-size:1em}
+.dl{display:grid;gap:12px;margin-top:30px}
+.dl .btn{width:100%}
+.dl .btn small{font-weight:400;opacity:.75;letter-spacing:0}
+.start{margin-top:26px;color:var(--tx2);font-size:17px}
+.start b{color:var(--tx);font-weight:500}
+.coach{margin-top:40px;background:var(--card);border:1px solid rgba(201,163,106,.35);border-radius:18px;padding:26px 22px}
+.coach h2{font:400 italic 28px/1.15 var(--serif);color:var(--tx);margin-bottom:10px}
+.coach p{color:var(--tx2);font-size:15px}
+.coach .btn{margin-top:20px;width:100%;background:transparent;border:1.5px solid var(--btn2);box-shadow:none}
+.coach .btn:hover{background:var(--btn)}
+.ig{margin-top:26px;font-size:14px;color:var(--mut)}
+.ig a{color:var(--gold2)}
+.ty-covers{display:flex;gap:16px;align-items:flex-end;justify-content:center;max-width:420px;margin:0 auto}
+.ty-covers img{width:52%;border-radius:3px 8px 8px 3px;box-shadow:0 30px 60px -20px rgba(0,0,0,.9)}
+.ty-covers img+img{width:40%}
+#tyState{margin-top:18px;color:var(--mut);font-size:14px}
+.demo-note{margin-bottom:22px;font-size:12px;color:var(--gold);border:1px dashed var(--gold);border-radius:10px;padding:10px 12px}
+@media (min-width:900px){.ty-grid{grid-template-columns:1.1fr .9fr;gap:70px;align-items:center}.dl .btn,.coach .btn{width:auto;min-width:320px}.ty{padding-top:140px}}
+</style>
+</head>
+<body class="page-thanks">
+<header class="top"><div class="wrap top-in"><span class="logo">VICTORIA SAVITSKIY<small>Private dating coach for men</small></span></div></header>
+
+<main class="ty">
+  <div class="wrap ty-grid">
+    <div>
+      <p class="demo-note" id="tyDemo" hidden>Preview mode: Stripe isn’t connected yet, so the buttons don’t download anything</p>
+      <p class="kicker">Payment received · Thank you</p>
+      <h1 class="h1">You’re in<span class="it" id="tyNameWrap" hidden>, <span id="tyName">friend</span></span></h1>
+      <p id="tyState">Getting your download ready…</p>
+      <div class="dl">
+        <a class="btn" id="dlBook" href="#" target="_blank" rel="noopener" hidden>Download the book <small>PDF</small></a>
+        <a class="btn" id="dlAlgo" href="#" target="_blank" rel="noopener" hidden>Download The Algorithm <small>PDF</small></a>
+      </div>
+      <p class="start">Start with <b>chapter 4, «Silence and ghosting»</b>. It’s the one most men need&nbsp;first</p>
+      <p class="micro">We’ve also sent the same link to your email</p>
+
+      <div class="coach">
+        <h2>Want me to look at your situation personally?</h2>
+        <p>Everything you paid counts toward coaching for 14 days</p>
+        <a class="btn" id="tyApply" href="https://victoriadatecoach.com/#apply">Apply for a private call</a>
+      </div>
+      <p class="ig">Follow <a href="https://www.instagram.com/victoria.datecoach/" target="_blank" rel="noopener">@victoria.datecoach</a> on Instagram</p>
+    </div>
+    <div class="ty-covers">
+      <img src="/book-assets/img/book-cover.webp" width="700" height="989" alt="«Don’t Text That» cover">
+      <img id="tyAlgoCover" src="/book-assets/img/algorithm-cover.webp" width="500" height="706" alt="«The Algorithm» cover" hidden>
+    </div>
+  </div>
+</main>
+
+<script src="/book-assets/book.js" defer></script>
+</body>
+</html>

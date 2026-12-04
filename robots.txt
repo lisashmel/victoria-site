@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /files/
 
 # AI search & assistants — explicitly allowed so ChatGPT, Claude, Perplexity, Gemini can read and cite the site
 User-agent: GPTBot

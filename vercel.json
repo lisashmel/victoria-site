@@ -1,1 +1,34 @@
-{"cleanUrls":true,"redirects":[{"destination":"/","permanent":true,"source":"/sessions"}]}
+{
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "destination": "/",
+      "permanent": true,
+      "source": "/sessions"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/files/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "private, max-age=0"
+        }
+      ]
+    },
+    {
+      "source": "/book/thanks/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    }
+  ]
+}
