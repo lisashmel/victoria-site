@@ -2,7 +2,7 @@
 var BOOK_CONFIG = {
   /* Stripe Payment Link for the book (with «The Algorithm» added as a cross-sell).
      Empty = demo mode: buttons open the thank-you page preview. */
-  checkoutUrl: "",
+  checkoutUrl: "https://buy.stripe.com/3cI00l0le9gMh12g7t0Jq06",
   ga4Id: "",          /* e.g. "G-XXXXXXX" */
   metaPixelId: "",    /* e.g. "1234567890" */
   applyUrl: "https://victoriadatecoach.com/?utm_source=book&utm_medium=thanks&utm_campaign=book_buyer#apply"
